@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>从魏晋南北朝到清朝的服饰演变</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B4513',
+                        secondary: '#D2B48C',
+                        accent: '#CD5C5C',
+                        light: '#F5F5DC',
+                        dark: '#3E2723'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+            .timeline-line {
+                @apply absolute left-0 top-0 h-full w-0.5 bg-secondary;
+                transform: translateX(-50%);
+            }
+            .timeline-dot {
+                @apply absolute w-4 h-4 rounded-full bg-primary border-2 border-secondary;
+                left: 0;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+    <style>
+        /* 全局样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #F5F5DC;
+            color: #3E2723;
+        }
+        
+        /* 图片查看器样式 */
+        .image-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .image-viewer-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .image-viewer-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        /* 朝代卡片悬停效果 */
+        .dynasty-card {
+            transition: all 0.3s ease;
+        }
+        
+        .dynasty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* 滚动动画 */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .scroll-animate.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">研讨分享会</h1>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-6">
+                    <li><a href="#intro" class="hover:text-secondary transition-colors">简介</a></li>
+                    <li><a href="#timeline" class="hover:text-secondary transition-colors">时间轴</a></li>
+                    <li><a href="#dynasty-list" class="hover:text-secondary transition-colors">朝代列表</a></li>
+                </ul>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary pb-4">
+            <ul class="container mx-auto px-4 space-y-2">
+                <li><a href="#intro" class="block py-2 hover:text-secondary transition-colors">简介</a></li>
+                <li><a href="#timeline" class="block py-2 hover:text-secondary transition-colors">时间轴</a></li>
+                <li><a href="#dynasty-list" class="block py-2 hover:text-secondary transition-colors">朝代列表</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- 简介部分 -->
+        <section id="intro" class="mb-16 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8 border-l-4 border-primary">
+                <h2 class="text-3xl font-bold mb-6 text-primary">从魏晋南北朝到清朝的服饰之旅</h2>
+                <p class="text-lg mb-4">中国古代服饰文化源远流长，魏晋南北朝至清朝这一历史跨度内，服饰风格因朝代更迭、民族融合等因素不断演变，蕴含丰富文化内涵。</p>
+                <p class="text-lg mb-4">本项目旨在为对古代服饰文化感兴趣的人群提供便捷、集中的知识获取途径，系统介绍各朝代服饰特点、演变及文化背景。</p>
+                <div class="mt-8 flex justify-center">
+                    <a href="#dynasty-list" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all transform hover:-translate-y-1 hover:shadow-lg">
+                        开始探索 <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 时间轴部分 -->
+        <section id="timeline" class="mb-16 scroll-animate">
+            <h2 class="text-3xl font-bold mb-8 text-center text-primary">中国古代服饰发展时间轴</h2>
+            <div class="relative pl-8 ml-4">
+                <!-- 时间轴线 -->
+                <div class="timeline-line"></div>
+                
+                <!-- 时间点：魏晋南北朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">魏晋南北朝 (220-589)</h3>
+                        <p class="text-gray-600 mt-1">服饰风格追求清瘦、洒脱，文人雅士盛行宽袍大袖</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：隋朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">隋朝 (581-618)</h3>
+                        <p class="text-gray-600 mt-1">南北服饰融合，为唐代服饰繁荣奠定基础</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：唐朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">唐朝 (618-907)</h3>
+                        <p class="text-gray-600 mt-1">服饰空前繁荣，胡风盛行，开放多元</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：五代十国 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">五代十国 (907-979)</h3>
+                        <p class="text-gray-600 mt-1">继承唐代风格，但趋于简约</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：宋朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">宋朝 (960-1279)</h3>
+                        <p class="text-gray-600 mt-1">服饰崇尚素雅，女装裙裾加长，裙幅增多</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：辽、金、西夏 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">辽、金、西夏 (916-1227)</h3>
+                        <p class="text-gray-600 mt-1">北方游牧民族服饰与汉族服饰相互影响</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：元朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">元朝 (1271-1368)</h3>
+                        <p class="text-gray-600 mt-1">蒙古族服饰元素融入，质孙服成为特色</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：明朝 -->
+                <div class="mb-12 relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">明朝 (1368-1644)</h3>
+                        <p class="text-gray-600 mt-1">恢复汉族传统服饰，等级制度严格</p>
+                    </div>
+                </div>
+                
+                <!-- 时间点：清朝 -->
+                <div class="relative">
+                    <div class="timeline-dot" style="top: 24px;"></div>
+                    <div class="ml-8">
+                        <h3 class="text-2xl font-bold text-primary">清朝 (1644-1911)</h3>
+                        <p class="text-gray-600 mt-1">满族服饰为主，旗袍、马褂成为特色</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 朝代列表部分 -->
+        <section id="dynasty-list" class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center text-primary">各朝代服饰详解</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 魏晋南北朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/714877de0d8f4d239921c645322297e6~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466587&x-signature=Zvidshg6%2BlkVRmPnS8yV6f8f8sA%3D" 
+                             alt="魏晋南北朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">魏晋南北朝 (220-589)</h3>
+                        <p class="text-gray-600 mb-4">服饰风格追求清瘦、洒脱，文人雅士盛行宽袍大袖，女子服饰华丽多彩。</p>
+                        <a href="#wei-jin" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 唐朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e658e5f83665453888118a039c2dd4a5~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466606&x-signature=Jc3V3immHEgcXC%2BdbsHBy8sIZHc%3D" 
+                             alt="唐朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">唐朝 (618-907)</h3>
+                        <p class="text-gray-600 mb-4">服饰空前繁荣，胡风盛行，开放多元，女子服饰色彩艳丽，款式多样。</p>
+                        <a href="#tang" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 宋朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6372999992774b9a999efd5e590fc998~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466624&x-signature=Y1cQXqnqv6ZUKjYZIWiI33xddWQ%3D" 
+                             alt="宋朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">宋朝 (960-1279)</h3>
+                        <p class="text-gray-600 mb-4">服饰崇尚素雅，女装裙裾加长，裙幅增多，男子服饰简约实用。</p>
+                        <a href="#song" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 元朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/a6a3ea79b0f64e268f281dc0d2ae91d6~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466642&x-signature=aPCA%2BxYiw2icO3KtEVoDqzODet0%3D" 
+                             alt="元朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">元朝 (1271-1368)</h3>
+                        <p class="text-gray-600 mb-4">蒙古族服饰元素融入，质孙服成为特色，女子服饰受蒙古族影响较大。</p>
+                        <a href="#yuan" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 明朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/538cf9dd897b4443be324d33989e9012~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466660&x-signature=DtE7uAvHGwaYwMmF7QMh9I73Yac%3D" 
+                             alt="明朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">明朝 (1368-1644)</h3>
+                        <p class="text-gray-600 mb-4">恢复汉族传统服饰，等级制度严格，女子袄裙、男子直裰成为主流。</p>
+                        <a href="#ming" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 清朝卡片 -->
+                <div class="dynasty-card bg-white rounded-lg shadow-md overflow-hidden hover-scale">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f089a9732f8a45ccb941fd7142b43a84~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466677&x-signature=%2B4x3MMHAFF6s3dYlzYiHcU0s1tI%3D" 
+                             alt="清朝服饰" 
+                             class="w-full h-full object-cover transition-transform duration-500 hover:scale-110 cursor-pointer dynasty-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-primary">清朝 (1644-1911)</h3>
+                        <p class="text-gray-600 mb-4">满族服饰为主，旗袍、马褂成为特色，汉族女子保留部分传统服饰。</p>
+                        <a href="#qing" class="text-primary hover:text-accent font-medium inline-flex items-center">
+                            了解更多 <i class="fa fa-angle-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 魏晋南北朝部分 -->
+        <section id="wei-jin" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">魏晋南北朝 (220-589)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">魏晋南北朝是中国历史上政权更迭最频繁的时期，也是民族融合的重要阶段。这一时期的服饰文化呈现出多元化的特点，一方面继承了汉代的服饰传统，另一方面又受到北方游牧民族服饰的影响。</p>
+                    <p class="text-lg">由于社会动荡，文人雅士追求精神自由，服饰风格也趋于清瘦、洒脱，形成了独特的"魏晋风度"。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e84c504aef3845b0add781094985c759~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466590&x-signature=k96VrfdZX7aEgV8q1zPPLGFKL%2F4%3D" 
+                                 alt="魏晋南北朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">大袖衫、宽袖袍：</span> 文人雅士的典型服饰，袖口宽大，衣身宽松，体现洒脱气质。</li>
+                                <li><span class="font-semibold">襦衫：</span> 短上衣，搭配裙装或大口裤。</li>
+                                <li><span class="font-semibold">裙装（下裳）、大口裤：</span> 下装流行裙装和宽松的大口裤。</li>
+                                <li><span class="font-semibold">幅巾、纶巾：</span> 头巾，文人常用，以显示清高雅致。</li>
+                                <li><span class="font-semibold">小冠、漆纱笼冠：</span> 冠帽，官员和士人佩戴。</li>
+                                <li><span class="font-semibold">丝履、木屐：</span> 鞋履，木屐在南方流行。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/LRPF_CFyMKI/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/714877de0d8f4d239921c645322297e6~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466587&x-signature=Zvidshg6%2BlkVRmPnS8yV6f8f8sA%3D" 
+                                 alt="魏晋南北朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">衫、襦、大袖宽衫：</span> 上衣款式多样，大袖宽衫最为流行。</li>
+                                <li><span class="font-semibold">间色裙、间色条纹长裙：</span> 裙子色彩丰富，流行间色和条纹设计。</li>
+                                <li><span class="font-semibold">杂裾垂髾服：</span> 一种特殊的裙装，裙摆装饰有垂髾，行走时随风飘动。</li>
+                                <li><span class="font-semibold">帔帛、披巾：</span> 披在肩上的装饰物，增加女性的柔美。</li>
+                                <li><span class="font-semibold">步摇、花钗、簪、帼：</span> 发饰，种类繁多，制作精美。</li>
+                                <li><span class="font-semibold">高头履、丝履：</span> 鞋履，高头履鞋头高耸，装饰华丽。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/dFJeYPHGSCQ/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">魏晋南北朝时期，玄学盛行，文人雅士追求精神自由，服饰风格也反映了这种思想。他们喜欢穿宽松的衣服，不注重修饰，以显示自己的清高和洒脱。</p>
+                    <p class="text-lg mb-4">同时，北方游牧民族的入侵和统治，使得胡服元素逐渐融入汉族服饰中，如窄袖、裤装等，丰富了中国古代服饰的样式。</p>
+                    <p class="text-lg">这一时期的服饰变革为隋唐时期服饰的繁荣奠定了基础，是中国古代服饰发展史上的重要转折点。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 唐朝部分 -->
+        <section id="tang" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">唐朝 (618-907)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">唐朝是中国历史上最强盛的朝代之一，国力强盛，文化繁荣，对外交流频繁。这一时期的服饰文化呈现出开放、多元的特点，胡风盛行，女子服饰尤为丰富多彩。</p>
+                    <p class="text-lg">唐朝服饰的发展可分为初唐、盛唐、中唐和晚唐四个阶段，每个阶段都有其独特的风格特点。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ce59f6f23c99460faf2b73242e2820c8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466606&x-signature=q7F%2Bfay0%2FoFQtcsRYy82fFnOsQ8%3D" 
+                                 alt="唐朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                              参考资料
+                                <li><span class="font-semibold">圆领袍（常服）：</span> 男子最常见的服饰，圆领、窄袖、右衽，长度至脚踝。</li>
+                                <li><span class="font-semibold">襕衫：</span> 上衣下裳相连，衣裾处有一道横襕，是士人常穿的服饰。</li>
+                                <li><span class="font-semibold">幞头：</span> 男子主要的头饰，有软脚和硬脚之分，是由头巾发展而来。</li>
+                                <li><span class="font-semibold">进贤冠：</span> 官员上朝时佩戴的礼冠。</li>
+                                <li><span class="font-semibold">革带、靴：</span> 腰带和鞋履，革带上常佩戴各种饰物。</li>
+                                <li><span class="font-semibold">官服：</span> 包括朝服、公服等，颜色和图案根据官员品级而定，佩鱼符是官员身份的象征。</li>
+                                <li><span class="font-semibold"><a href="https://www.bilibili.com/video/BV1TX4y177j2/?share_source=copy_web" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e658e5f83665453888118a039c2dd4a5~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466606&x-signature=Jc3V3immHEgcXC%2BdbsHBy8sIZHc%3D" 
+                                 alt="唐朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">襦裙：</span> 上身穿短襦，下身穿长裙，是唐朝女子最基本的服饰。</li>
+                                <li><span class="font-semibold">高腰齐胸裙：</span> 裙子系在胸部以上，显得身材修长。</li>
+                                <li><span class="font-semibold">半臂：</span> 短袖上衣，套在襦衫外面。</li>
+                                <li><span class="font-semibold">披帛：</span> 长条丝巾，披在肩上，增加女性的柔美。</li>
+                                <li><span class="font-semibold">大袖衫、诃子：</span> 贵族妇女的礼服，大袖衫宽敞华丽，诃子是无肩带的内衣。</li>
+                                <li><span class="font-semibold">胡服、男装：</span> 受胡风影响，女子也穿胡服和男装，体现了唐朝的开放风气。</li>
+                                <li><span class="font-semibold">高髻、花钿、面靥、斜红、步摇：</span> 发饰和面部装饰，种类繁多，制作精美。</li>
+                                <li><span class="font-semibold">翘头履、云头履：</span> 鞋履，鞋头高耸，装饰华丽。</li>
+                              <li><span class="font-semibold"><a href="https://v.douyin.com/D7o_X-97o8Y/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">唐朝是中国历史上最开放的朝代之一，对外交流频繁，胡风盛行。这种开放的社会风气也反映在服饰上，女子服饰尤为丰富多彩，款式多样，色彩艳丽。</p>
+                    <p class="text-lg mb-4">唐朝女子的社会地位相对较高，她们可以参与各种社交活动，甚至可以女扮男装。这种开放的社会风气也使得唐朝的服饰文化更加多元化。</p>
+                    <p class="text-lg">唐朝服饰的繁荣不仅体现了当时的物质文明和精神文明，也对后世的服饰文化产生了深远的影响。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 宋朝部分 -->
+        <section id="song" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">宋朝 (960-1279)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">宋朝是中国历史上经济、科技、文化高度发达的朝代，但军事上相对薄弱。这一时期的服饰文化崇尚素雅、简洁，与唐朝的开放、华丽形成鲜明对比。</p>
+                    <p class="text-lg">宋朝服饰的发展可分为北宋和南宋两个阶段，南宋时期由于战乱，服饰更加简约实用。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/d1f6c5b27950409abf926e95f52b0d7a~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466625&x-signature=yMG9my1UxKmz6OPr5TyA7jgeQrM%3D" 
+                                 alt="宋朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">圆领袍：</span> 男子最常见的服饰，款式与唐朝相似，但更加简约。</li>
+                                <li><span class="font-semibold">襕衫：</span> 上衣下裳相连，衣裾处有一道横襕，是士人常穿的服饰。</li>
+                                <li><span class="font-semibold">直裰：</span> 长袍，背部中缝直通到底，是文人常用的服饰。</li>
+                                <li><span class="font-semibold">幞头（展脚幞头）：</span> 男子主要的头饰，展脚幞头的两脚平直向外伸展，是宋朝的特色。</li>
+                                <li><span class="font-semibold">东坡巾、高巾：</span> 文人常用的头巾，款式多样。</li>
+                                <li><span class="font-semibold">革带、靴、履：</span> 腰带和鞋履，款式简约实用。</li>
+                                <li><span class="font-semibold">官服：</span> 包括朝服、祭服、公服等，颜色和图案根据官员品级而定。</li>
+                                <li><span class="font-semibold">文人常服：</span> 包括道袍、褙子等，款式宽松舒适。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/j3nT8pGK3u4/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6372999992774b9a999efd5e590fc998~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466624&x-signature=Y1cQXqnqv6ZUKjYZIWiI33xddWQ%3D" 
+                                 alt="宋朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">襦、袄、衫：</span> 上衣，款式多样，领口有交领、直领等。</li>
+                                <li><span class="font-semibold">长裙、旋裙、两片裙：</span> 下装，裙裾加长，裙幅增多，流行多幅裙。</li>
+                                <li><span class="font-semibold">褙子：</span> 一种长袖上衣，衣身宽松，是宋朝女子最常见的服饰。</li>
+                                <li><span class="font-semibold">半臂、抹胸、腰巾：</span> 内衣和装饰物。</li>
+                                <li><span class="font-semibold">花冠、梳篦、钗、簪：</span> 发饰，种类繁多，制作精美。</li>
+                                <li><span class="font-semibold">弓鞋：</span> 小脚鞋，缠足开始出现，弓鞋雏形形成。</li>
+                                <li><span class="font-semibold">云头履、绣鞋：</span> 鞋履，装饰华丽。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/RijFB29XgJc/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">宋朝时期，程朱理学兴起，强调封建礼教，对女子的束缚加强。这种思想也反映在服饰上，宋朝女子服饰虽然仍然美丽，但相比唐朝更加保守、素雅。</p>
+                    <p class="text-lg mb-4">同时，宋朝经济发达，城市繁荣，市民阶层兴起，服饰也更加注重实用性和舒适性。这种变化使得宋朝的服饰文化更加多元化。</p>
+                    <p class="text-lg">值得注意的是，宋朝时期缠足开始流行，这是对女子身体的束缚，也是封建礼教加强的表现。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 元朝部分 -->
+        <section id="yuan" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">元朝 (1271-1368)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">元朝是中国历史上第一个由少数民族建立的大一统王朝，蒙古族统治者带来了独特的服饰文化。这一时期的服饰文化呈现出蒙古族与汉族服饰相互融合的特点。</p>
+                    <p class="text-lg">元朝服饰的发展可分为蒙古统治初期和中后期两个阶段，中后期由于汉化政策的推行，服饰更加多元化。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/ad035e0262d84fbfb51db4f88358e360~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466642&x-signature=5MaKI%2BswvyO2ZNr7OHFacPsiMRQ%3D" 
+                                 alt="元朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">质孙服（一色服）：</span> 蒙古族传统服饰，上衣下裳相连，颜色统一，是元朝最具特色的服饰。</li>
+                                <li><span class="font-semibold">窄袖袍：</span> 蒙古族传统服饰，袖口窄小，便于骑射。</li>
+                                <li><span class="font-semibold">辫线袄：</span> 一种特殊的袄子，衣身和袖口都有辫线装饰。</li>
+                                <li><span class="font-semibold">比肩、比甲：</span> 无袖短上衣，套在长袍外面。</li>
+                                <li><span class="font-semibold">笠帽、瓦楞帽、暖帽：</span> 蒙古族传统帽子，款式多样。</li>
+                                <li><span class="font-semibold">靴、皮靴：</span> 蒙古族传统鞋履，适合骑射。</li>
+                              <li><span class="font-semibold"><a href="https://www.bilibili.com/video/BV1pL411b7nQ/?share_source=copy_web" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/a6a3ea79b0f64e268f281dc0d2ae91d6~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466642&x-signature=aPCA%2BxYiw2icO3KtEVoDqzODet0%3D" 
+                                 alt="元朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">蒙古袍：</span> 蒙古族传统服饰，款式宽松，适合游牧生活。</li>
+                                <li><span class="font-semibold">比肩、比甲：</span> 无袖短上衣，套在长袍外面。</li>
+                                <li><span class="font-semibold">襦裙、褙子：</span> 汉族传统服饰，在汉族女子中仍然流行。</li>
+                                <li><span class="font-semibold">顾姑冠（贵族）：</span> 蒙古族贵族妇女的特殊头饰，高而尖，装饰华丽。</li>
+                                <li><span class="font-semibold">发带、巾：</span> 普通妇女的头饰。</li>
+                                <li><span class="font-semibold">靴、履：</span> 鞋履，蒙古族妇女多穿靴，汉族妇女多穿履。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/H-8LW5XW4Sc/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">元朝时期，蒙古族统治者推行民族歧视政策，汉族文化受到压制。但随着时间的推移，蒙古族逐渐接受汉族文化，服饰也呈现出融合的特点。</p>
+                    <p class="text-lg mb-4">蒙古族的服饰文化对汉族服饰产生了深远的影响，如窄袖、裤装等元素逐渐融入汉族服饰中。同时，汉族的服饰文化也对蒙古族产生了影响，蒙古族贵族妇女开始穿用汉族的襦裙、褙子等服饰。</p>
+                    <p class="text-lg">元朝服饰的融合特点为明朝服饰的发展奠定了基础，是中国古代服饰发展史上的重要阶段。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 明朝部分 -->
+        <section id="ming" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">明朝 (1368-1644)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">明朝是中国历史上最后一个由汉族建立的大一统王朝，统治者推行恢复汉族传统的政策，服饰也恢复了汉族的传统风格。这一时期的服饰文化呈现出严格的等级制度和丰富的款式特点。</p>
+                    <p class="text-lg">明朝服饰的发展可分为明初、明中、明末三个阶段，每个阶段都有其独特的风格特点。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/70b4b0f9455946ac913c2d4d63d241e8~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466660&x-signature=bx9Eo0kYJIHrcx80zXLjpx%2FdBI8%3D" 
+                                 alt="明朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">圆领袍：</span> 男子最常见的服饰，款式与唐宋相似，但更加严谨。</li>
+                                <li><span class="font-semibold">直裰、道袍、襕衫：</span> 文人常用的服饰，款式宽松舒适。</li>
+                                <li><span class="font-semibold">深衣、朱子深衣：</span> 礼服，按照古制制作，是汉族传统服饰的代表。</li>
+                                <li><span class="font-semibold">幞头、乌纱帽：</span> 官员的头饰，乌纱帽是官帽的一种。</li>
+                                <li><span class="font-semibold">四方平定巾、六合一统帽：</span> 文人和平民的头饰，款式多样。</li>
+                                <li><span class="font-semibold">革带、佩绶：</span> 腰带和装饰物，根据官员品级而定。</li>
+                                <li><span class="font-semibold">皂靴、布履：</span> 鞋履，官员多穿皂靴，平民多穿布履。</li>
+                                <li><span class="font-semibold">官服：</span> 包括补服、朝服、祭服等，补服上的补子图案根据官员品级而定。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/dnPlkF_ucNA/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/538cf9dd897b4443be324d33989e9012~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466660&x-signature=DtE7uAvHGwaYwMmF7QMh9I73Yac%3D" 
+                                 alt="明朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">袄裙（上袄下裙）：</span> 女子最基本的服饰，上衣为袄，下衣为裙。</li>
+                                <li><span class="font-semibold">比甲、褙子：</span> 外套，款式多样，是女子常见的服饰。</li>
+                                <li><span class="font-semibold">霞帔、大袖衫：</span> 命妇的礼服，装饰华丽。</li>
+                                <li><span class="font-semibold">马面裙、百褶裙：</span> 裙子的款式，马面裙前后有裙门，百褶裙有许多褶皱。</li>
+                                <li><span class="font-semibold">凤冠、霞帔：</span> 命妇的头饰和披肩，装饰华丽。</li>
+                                <li><span class="font-semibold">狄髻、头面：</span> 普通妇女的头饰，款式多样。</li>
+                                <li><span class="font-semibold">弓鞋、绣鞋、云头履：</span> 鞋履，弓鞋是小脚鞋，绣鞋和云头履装饰华丽。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/0JhmE9Yqc0U/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">明朝时期，统治者推行恢复汉族传统的政策，服饰也恢复了汉族的传统风格。同时，明朝建立了严格的服饰等级制度，不同品级的官员和不同身份的平民都有其特定的服饰款式和颜色。</p>
+                    <p class="text-lg mb-4">明朝经济发达，城市繁荣，市民阶层兴起，服饰也更加注重实用性和美观性。这种变化使得明朝的服饰文化更加多元化。</p>
+                    <p class="text-lg">值得注意的是，明朝时期缠足已经成为社会风尚，对女子的束缚进一步加强。同时，随着海外贸易的发展，一些外国的服饰元素也开始融入中国服饰中。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 清朝部分 -->
+        <section id="qing" class="mb-20 scroll-animate">
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 border-secondary pb-2">清朝 (1644-1911)</h2>
+                
+                <!-- 时期概述 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">时期概述</h3>
+                    <p class="text-lg mb-4">清朝是中国历史上最后一个封建王朝，由满族建立。满族统治者推行剃发易服政策，强制汉族男子改变服饰和发式，但汉族女子的服饰变化相对较小。这一时期的服饰文化呈现出满族与汉族服饰相互融合的特点。</p>
+                    <p class="text-lg">清朝服饰的发展可分为清初、清中、清末三个阶段，每个阶段都有其独特的风格特点。</p>
+                </div>
+                
+                <!-- 男子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">男子服饰</h3>
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3aca6486cf92454587bd7436f7a14fc1~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466680&x-signature=yh0Ytp1NA7abbL99BWb7qTFjH4Q%3D" 
+                                 alt="清朝男子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">长袍、马褂：</span> 男子最基本的服饰，长袍是满族传统服饰，马褂是短上衣。</li>
+                                <li><span class="font-semibold">箭衣、行服、常服袍：</span> 不同场合穿用的长袍，款式略有不同。</li>
+                                <li><span class="font-semibold">瓜皮帽、暖帽、凉帽：</span> 男子的头饰，款式多样，根据季节变化。</li>
+                                <li><span class="font-semibold">顶戴花翎：</span> 官员的帽子，顶珠和花翎根据官员品级而定。</li>
+                                <li><span class="font-semibold">马蹄袖、披领：</span> 满族服饰的特色，马蹄袖便于骑射，披领是衣领的一种。</li>
+                                <li><span class="font-semibold">靴、便鞋：</span> 鞋履，款式多样。</li>
+                                <li><span class="font-semibold">剃发留辫：</span> 满族统治者强制推行的发式，男子前额剃光，后面留辫。</li>
+                                <li><span class="font-semibold"><a href="https://zhuanlan.zhihu.com/p/45569127" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 女子服饰 -->
+                <div class="mb-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">女子服饰</h3>
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center mb-6">
+                        <div class="w-full md:w-1/2">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/f089a9732f8a45ccb941fd7142b43a84~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260411102929252F931F2E65BC98B690&rrcfp=f06b921b&x-expires=1778466677&x-signature=%2B4x3MMHAFF6s3dYlzYiHcU0s1tI%3D" 
+                                 alt="清朝女子服饰" 
+                                 class="w-full rounded-lg shadow-md cursor-pointer dynasty-image">
+                        </div>
+                        <div class="w-full md:w-1/2">
+                            <ul class="list-disc pl-5 space-y-2 text-lg">
+                                <li><span class="font-semibold">满族旗装、旗袍：</span> 满族女子的传统服饰，款式宽松，适合游牧生活。</li>
+                                <li><span class="font-semibold">氅衣、衬衣：</span> 满族女子的外套和内衣，款式多样。</li>
+                                <li><span class="font-semibold">旗鞋（花盆底鞋、马蹄底鞋）：</span> 满族女子的特色鞋履，鞋底高而厚。</li>
+                                <li><span class="font-semibold">旗头、大拉翅：</span> 满族女子的头饰，款式多样，装饰华丽。</li>
+                                <li><span class="font-semibold">汉族袄裙、披风：</span> 汉族女子的传统服饰，在汉族女子中仍然流行。</li>
+                                <li><span class="font-semibold">马面裙、百褶裙：</span> 汉族女子的裙子款式。</li>
+                                <li><span class="font-semibold">兜肚、抹胸：</span> 汉族女子的内衣。</li>
+                                <li><span class="font-semibold">弓鞋：</span> 汉族小脚女子的鞋履。</li>
+                                <li><span class="font-semibold">簪钗、步摇、耳饰、头花：</span> 女子的首饰，种类繁多，制作精美。</li>
+                                <li><span class="font-semibold"><a href="https://v.douyin.com/MJfXvmiEcUk/" target="_blank" class="text-blue-600 hover:underline">参考资料</a></span> </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 文化背景 -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-secondary">文化背景</h3>
+                    <p class="text-lg mb-4">清朝时期，满族统治者推行剃发易服政策，强制汉族男子改变服饰和发式，但汉族女子的服饰变化相对较小。这种政策导致了汉族与满族服饰文化的冲突和融合。</p>
+                    <p class="text-lg mb-4">随着时间的推移，满族和汉族的服饰文化逐渐融合，形成了独特的清朝服饰风格。例如，满族的旗袍在汉族女子中也开始流行，并且逐渐演变成为具有中国特色的女性服饰。</p>
+                    <p class="text-lg">清朝末年，随着西方文化的传入，中国服饰开始受到西方服饰的影响，传统服饰逐渐衰落。但清朝服饰作为中国古代服饰的最后一个阶段，对中国现代服饰的发展产生了深远的影响。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 底部信息 -->
+    <footer class="bg-dark text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">演变</h3>
+                    <p class="text-gray-400">从魏晋南北朝到清朝的服饰之旅</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#intro" class="hover:text-secondary transition-colors">回到顶部</a>
+                    <a href="#dynasty-list" class="hover:text-secondary transition-colors">朝代列表</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-4 border-t border-gray-700 text-center text-gray-400">
+                <p>2026 P超人_c</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 图片查看器 -->
+    <div id="image-viewer" class="image-viewer">
+        <span class="image-viewer-close">&times;</span>
+        <img class="image-viewer-content" id="viewer-image">
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 图片查看器
+        const imageViewer = document.getElementById('image-viewer');
+        const viewerImage = document.getElementById('viewer-image');
+        const viewerClose = document.querySelector('.image-viewer-close');
+        const dynastyImages = document.querySelectorAll('.dynasty-image');
+        
+        dynastyImages.forEach(image => {
+            image.addEventListener('click', function() {
+                viewerImage.src = this.src;
+                imageViewer.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        viewerClose.addEventListener('click', function() {
+            imageViewer.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        imageViewer.addEventListener('click', function(e) {
+            if (e.target === imageViewer) {
+                imageViewer.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // 滚动动画
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.scroll-animate');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                const isVisible = elementTop < window.innerHeight && elementBottom > 0;
+                
+                if (isVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // 初始检查
+        window.addEventListener('load', handleScrollAnimation);
+        // 滚动时检查
+        window.addEventListener('scroll', handleScrollAnimation);
+    </script>
+</body>
+</html>
